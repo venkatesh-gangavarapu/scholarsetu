@@ -64,4 +64,25 @@ export const DEMO_PERSONAS: DemoPersona[] = [
       preferredLanguage: "hi",
     },
   },
+  {
+    id: "ram-prasad-andhra",
+    name: "Ram Prasad · 1st-yr B.Sc. (Andhra Pradesh)",
+    tagline: "General · ₹2.8L/yr · Above 80th Percentile",
+    story:
+      "First-gen General category student in Andhra Pradesh. Matches PM-USP CSSS (₹12k–₹20k/yr) with Telugu parent card.",
+    profile: {
+      educationStage: "ug_first_year",
+      annualFamilyIncome: 280000,
+      category: "general",
+      gender: "male",
+      domicileState: "Andhra Pradesh",
+      courseStream: "general_ug",
+      class12Percentile80Plus: "yes",
+      isNotifiedTopInstitution: "no",
+      hasBenchmarkDisability: "no",
+      isOrphanOrCovidOrMartyrWard: "no",
+      hasAnotherCentralScholarship: "no",
+      preferredLanguage: "te",
+    },
+  },
 ];

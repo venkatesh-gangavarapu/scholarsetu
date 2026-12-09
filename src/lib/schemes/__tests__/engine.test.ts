@@ -53,6 +53,14 @@ describe("Deterministic Tri-State Scholarship Rule Engine", () => {
     expect(eligibleSlugs).toEqual(["post-matric-sc"]);
   });
 
+  it("evaluates Ram Prasad (Andhra Pradesh General 1st-yr B.Sc.) for PM-USP CSSS", () => {
+    const ramPrasad = DEMO_PERSONAS.find((p) => p.id === "ram-prasad-andhra")!;
+    const summary = evaluateAllSchemes(ramPrasad.profile);
+    const eligibleSlugs = summary.likelyEligible.map((r) => r.scheme.slug);
+
+    expect(eligibleSlugs).toEqual(["pm-usp-csss"]);
+  });
+
   it("enforces exact income ceiling boundaries deterministically", () => {
     const baseProfile: StudentProfile = {
       ...EMPTY_PROFILE,

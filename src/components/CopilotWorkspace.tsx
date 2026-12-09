@@ -93,6 +93,10 @@ export function CopilotWorkspace() {
     "idle"
   );
   const [activePersonaId, setActivePersonaId] = useState<string | null>(null);
+  const [clearedPersonaNotice, setClearedPersonaNotice] = useState<{
+    id: string;
+    name: string;
+  } | null>(null);
 
   const sentEventsRef = useRef<Set<string>>(new Set());
 
@@ -158,11 +162,14 @@ export function CopilotWorkspace() {
             profile?: StudentProfile;
             checklistState?: Record<string, boolean>;
             selectedSchemeSlug?: string;
+            activePersonaId?: string | null;
           };
           if (saved.profile) setProfile(saved.profile);
           if (saved.checklistState) setChecklistState(saved.checklistState);
           if (saved.selectedSchemeSlug)
             setSelectedSchemeSlug(saved.selectedSchemeSlug);
+          if (typeof saved.activePersonaId === "string")
+            setActivePersonaId(saved.activePersonaId);
         }
       } catch {
         // ignore corrupted local storage
@@ -231,7 +238,12 @@ export function CopilotWorkspace() {
     try {
       window.localStorage.setItem(
         LOCAL_STORAGE_KEY,
-        JSON.stringify({ profile, checklistState, selectedSchemeSlug })
+        JSON.stringify({
+          profile,
+          checklistState,
+          selectedSchemeSlug,
+          activePersonaId,
+        })
       );
     } catch {
       // ignore storage quota errors
@@ -258,13 +270,14 @@ export function CopilotWorkspace() {
     }, 600);
 
     return () => clearTimeout(timer);
-  }, [profile, checklistState, selectedSchemeSlug, user]);
+  }, [profile, checklistState, selectedSchemeSlug, activePersonaId, user]);
 
   function updateField<K extends keyof StudentProfile>(
     key: K,
     value: StudentProfile[K]
   ) {
     setActivePersonaId(null);
+    setClearedPersonaNotice(null);
     setProfile((prev) => {
       const next = { ...prev, [key]: value };
       // Smart default: Class 11-12 automatically maps to school_11_12 stream
@@ -275,10 +288,41 @@ export function CopilotWorkspace() {
     });
   }
 
+  function clearSampleForOwnProfile(sourcePersonaId?: string | null) {
+    const persona = DEMO_PERSONAS.find(
+      (p) => p.id === (sourcePersonaId ?? activePersonaId)
+    );
+    setActivePersonaId(null);
+    setProfile({
+      ...EMPTY_PROFILE,
+      preferredLanguage: profile.preferredLanguage,
+    });
+    setExpandedSchemes({});
+    setExplanations({});
+    if (persona) {
+      setClearedPersonaNotice({ id: persona.id, name: persona.name });
+    } else {
+      setClearedPersonaNotice(null);
+    }
+    setActiveTab("intake");
+  }
+
+  function restorePersonaInIntake(personaId: string) {
+    const persona = DEMO_PERSONAS.find((p) => p.id === personaId);
+    if (!persona) return;
+    setActivePersonaId(persona.id);
+    setClearedPersonaNotice(null);
+    setProfile({
+      ...persona.profile,
+      preferredLanguage: profile.preferredLanguage,
+    });
+  }
+
   function applyDemoPersona(personaId: string) {
     const persona = DEMO_PERSONAS.find((p) => p.id === personaId);
     if (!persona) return;
     setActivePersonaId(persona.id);
+    setClearedPersonaNotice(null);
     const mergedProfile: StudentProfile = {
       ...persona.profile,
       preferredLanguage: profile.preferredLanguage,
@@ -670,7 +714,7 @@ export function CopilotWorkspace() {
             <p className="text-xs font-extrabold tracking-wide text-stone-600 uppercase">
               {strings.demoHeading}
             </p>
-            <div className="mt-2.5 grid gap-3 md:grid-cols-3">
+            <div className="mt-2.5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {DEMO_PERSONAS.map((persona) => {
                 const isActive = activePersonaId === persona.id;
                 return (
@@ -723,6 +767,10 @@ export function CopilotWorkspace() {
                 key={tab.id}
                 type="button"
                 onClick={() => {
+                  if (tab.id === "intake" && activePersonaId) {
+                    clearSampleForOwnProfile(activePersonaId);
+                    return;
+                  }
                   setActiveTab(tab.id);
                   if (tab.id === "matches") {
                     void trackImpactEvent("matches_viewed");
@@ -743,6 +791,25 @@ export function CopilotWorkspace() {
         {/* TAB 1: PLAIN-LANGUAGE INTAKE */}
         {activeTab === "intake" && (
           <section className="mt-6 rounded-3xl border border-[#e5dfd2] bg-white p-5 shadow-xs sm:p-7">
+            {clearedPersonaNotice && (
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/80 px-4 py-2.5 text-xs text-emerald-950">
+                <span>
+                  Cleared sample profile (
+                  <strong>{clearedPersonaNotice.name}</strong>) so you can enter
+                  your own details cleanly.
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    restorePersonaInIntake(clearedPersonaNotice.id)
+                  }
+                  className="font-bold text-[#0f5c4d] underline hover:text-[#0a4237]"
+                >
+                  Restore sample instead
+                </button>
+              </div>
+            )}
+
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-xl font-extrabold text-[#17211f]">
@@ -753,9 +820,20 @@ export function CopilotWorkspace() {
                   show you exactly which schemes depend on that answer.
                 </p>
               </div>
-              <span className="rounded-full bg-[#0f5c4d]/10 px-3 py-1 text-xs font-bold text-[#0f5c4d]">
-                Profile {profileCompleteness}% filled
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="rounded-full bg-[#0f5c4d]/10 px-3 py-1 text-xs font-bold text-[#0f5c4d]">
+                  Profile {profileCompleteness}% filled
+                </span>
+                {profileCompleteness > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => clearSampleForOwnProfile(null)}
+                    className="rounded-xl border border-stone-300 px-2.5 py-1 text-xs font-semibold text-stone-700 hover:bg-stone-50"
+                  >
+                    Clear Form
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -1065,6 +1143,29 @@ export function CopilotWorkspace() {
         {/* TAB 2: EXPLAINED MATCHES */}
         {activeTab === "matches" && (
           <section className="mt-6 space-y-6">
+            {activePersonaId && (
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#0f5c4d]/25 bg-[#0f5c4d]/5 px-4 py-3 text-xs text-[#17211f]">
+                <span>
+                  Exploring sample student:{" "}
+                  <strong>
+                    {
+                      DEMO_PERSONAS.find((p) => p.id === activePersonaId)
+                        ?.name
+                    }
+                  </strong>
+                  . Ready to check your own scholarships?
+                </span>
+                <button
+                  type="button"
+                  onClick={() => clearSampleForOwnProfile(activePersonaId)}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#0f5c4d] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#0a4237]"
+                >
+                  Clear Sample &amp; Fill My Own Details
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
+
             {/* Summary Strip */}
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4">
