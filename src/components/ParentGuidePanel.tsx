@@ -115,9 +115,8 @@ export function ParentGuidePanel({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          text: voiceScript,
-          language: audioLang,
           schemeSlug: match.scheme.slug,
+          language: audioLang,
         }),
       });
 
@@ -185,6 +184,17 @@ export function ParentGuidePanel({
 
   return (
     <div className="space-y-6">
+      {/* Print-Only Cybercafe / CSC Reference Header */}
+      <div className="hidden border-b-2 border-black pb-3 print:block">
+        <p className="text-xs font-bold uppercase">
+          ScholarSetu — First-Gen Scholarship Application Checklist (Zero-PII)
+        </p>
+        <h2 className="mt-1 text-lg font-extrabold">{match.scheme.name}</h2>
+        <p className="text-xs">
+          Ministry: {match.scheme.ministry} · Verified: {match.scheme.lastVerifiedAt} · Official Portal: {match.scheme.applyUrl}
+        </p>
+      </div>
+
       {/* Active Scheme Header */}
       <div className="rounded-2xl border border-[#0f5c4d]/25 bg-[#0f5c4d] p-5 text-white shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-4">

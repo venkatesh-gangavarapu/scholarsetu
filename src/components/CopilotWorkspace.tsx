@@ -499,9 +499,11 @@ export function CopilotWorkspace() {
                 Plain-Language Explanation (Grounded in Official Clauses)
               </span>
               <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-stone-600">
-                {grounded.source === "bedrock"
-                  ? `Amazon Bedrock · ${grounded.modelId}`
-                  : "Deterministic Grounded Template"}
+                {grounded.source === "bedrock-cached"
+                  ? `Amazon Bedrock · Cached in Amplify Postgres${grounded.cacheHits ? ` (hit #${grounded.cacheHits})` : ""}`
+                  : grounded.source === "bedrock"
+                    ? `Amazon Bedrock · ${grounded.modelId}`
+                    : "Deterministic Grounded Template"}
               </span>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-[#17211f]">
@@ -616,6 +618,16 @@ export function CopilotWorkspace() {
       />
 
       <main className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6 sm:pt-8">
+        {language !== "en" && (
+          <div className="no-print mb-4 rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-2.5 text-xs text-amber-950">
+            <strong>Bilingual Clarity:</strong> Official NSP scheme names, rule
+            citations, and portal terms (<em>OTR</em>, <em>NPCI DBT</em>,{" "}
+            <em>INO</em>) stay in English so you can match them verbatim on{" "}
+            <strong>scholarships.gov.in</strong>, while your Parent Action Card
+            and Bedrock explanations adapt to your chosen language.
+          </div>
+        )}
+
         {/* Compact Civic Hero */}
         <section className="no-print rounded-3xl border border-[#e5dfd2] bg-white p-6 shadow-xs sm:p-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">

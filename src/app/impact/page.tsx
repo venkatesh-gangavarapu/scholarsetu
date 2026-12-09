@@ -32,6 +32,8 @@ interface ImpactStats {
   nsp_link_clicked: number;
   unique_sessions: number;
   by_language: Record<string, number>;
+  cached_explanations: number;
+  cache_total_hits: number;
 }
 
 async function loadImpactStats(): Promise<ImpactStats> {
@@ -45,15 +47,23 @@ async function loadImpactStats(): Promise<ImpactStats> {
     nsp_link_clicked: 0,
     unique_sessions: 0,
     by_language: {},
+    cached_explanations: 0,
+    cache_total_hits: 0,
   };
 
   const backend = getServerBackend();
   if (!backend) return empty;
 
   try {
-    const { data, error } = await backend.rpc("get_impact_summary");
+    const [{ data, error }, cacheRes] = await Promise.all([
+      backend.rpc("get_impact_summary"),
+      backend.rpc("get_cache_summary"),
+    ]);
     if (error || !data) return empty;
     const row = Array.isArray(data) ? data[0] : data;
+    const cacheRow = Array.isArray(cacheRes.data)
+      ? cacheRes.data[0]
+      : cacheRes.data;
     return {
       source: "amplify-postgres",
       intake_completed: Number(row?.intake_completed ?? 0),
@@ -67,6 +77,8 @@ async function loadImpactStats(): Promise<ImpactStats> {
         row?.by_language && typeof row.by_language === "object"
           ? (row.by_language as Record<string, number>)
           : {},
+      cached_explanations: Number(cacheRow?.cached_entries ?? 0),
+      cache_total_hits: Number(cacheRow?.total_hits ?? 0),
     };
   } catch {
     return empty;
@@ -263,7 +275,11 @@ export default async function ImpactPage() {
             </div>
             <p className="mt-3 text-[11px] font-semibold text-[#0f5c4d]">
               Estimated total for 1,000 first-gen student sessions/month: $0.00
-              – $0.40 USD.
+              – $0.40 USD. Live Bedrock Postgres cache:{" "}
+              <strong>{stats.cached_explanations}</strong> cached explanation
+              {stats.cached_explanations === 1 ? "" : "s"} serving{" "}
+              <strong>{stats.cache_total_hits}</strong> total hit
+              {stats.cache_total_hits === 1 ? "" : "s"}.
             </p>
           </section>
         </div>

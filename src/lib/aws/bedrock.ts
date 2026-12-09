@@ -12,8 +12,9 @@ import {
 } from "../schemes/types";
 
 export interface GroundedExplanationResponse {
-  source: "bedrock" | "deterministic-fallback";
+  source: "bedrock" | "bedrock-cached" | "deterministic-fallback";
   modelId: string;
+  cacheHits?: number;
   plainLanguageSummary: string;
   whatIsUnknown: string;
   parentVoiceScript: string;
