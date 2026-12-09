@@ -6,7 +6,7 @@ export const DEMO_PERSONAS: DemoPersona[] = [
     name: "Asha · 1st-yr B.Tech (Maharashtra)",
     tagline: "Girl · OBC · ₹1.8L/yr · 84% in Class 12",
     story:
-      "First in her family to enter engineering college. Unsure whether her institute is on the notified Top Class list — shows Matched, Needs Info, and Not Met rules together.",
+      "First-gen engineering student. Shows Matched, Needs Info (notified Top Class college), and Not Met rules together.",
     profile: {
       educationStage: "ug_first_year",
       annualFamilyIncome: 180000,
@@ -27,7 +27,7 @@ export const DEMO_PERSONAS: DemoPersona[] = [
     name: "Rohan · 1st-yr B.Sc. (Assam)",
     tagline: "North East · General · ₹2.2L/yr · Studying in Delhi",
     story:
-      "First-gen student from Assam studying B.Sc. outside the North East. Qualifies for UGC Ishan Uday (₹8,000/mo) and PM-USP CSSS — needs help picking the higher-value scheme.",
+      "Assam domicile studying outside the North East. Matches UGC Ishan Uday (₹8,000/mo) and PM-USP CSSS.",
     profile: {
       educationStage: "ug_first_year",
       annualFamilyIncome: 220000,
@@ -48,7 +48,7 @@ export const DEMO_PERSONAS: DemoPersona[] = [
     name: "Kavita · Class 11 (Uttar Pradesh)",
     tagline: "SC · ₹1.6L/yr · Government Inter College",
     story:
-      "Class 11 student preparing her very first NSP application with her father. Matches Post-Matric SC and needs a Hindi voice walkthrough for Tehsildar income certificate & NPCI bank seeding.",
+      "First NSP application with her father. Matches Post-Matric SC and needs a Hindi parent voice guide.",
     profile: {
       educationStage: "class_11_12",
       annualFamilyIncome: 160000,

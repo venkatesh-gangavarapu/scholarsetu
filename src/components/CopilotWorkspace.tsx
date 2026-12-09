@@ -279,8 +279,12 @@ export function CopilotWorkspace() {
     const persona = DEMO_PERSONAS.find((p) => p.id === personaId);
     if (!persona) return;
     setActivePersonaId(persona.id);
-    setProfile(persona.profile);
-    const evalSummary = evaluateAllSchemes(persona.profile);
+    const mergedProfile: StudentProfile = {
+      ...persona.profile,
+      preferredLanguage: profile.preferredLanguage,
+    };
+    setProfile(mergedProfile);
+    const evalSummary = evaluateAllSchemes(mergedProfile);
     const firstMatch =
       evalSummary.likelyEligible[0] ?? evalSummary.needsInfo[0];
     if (firstMatch) {
@@ -678,7 +682,7 @@ export function CopilotWorkspace() {
                     <p className="mt-1 text-[11px] font-semibold text-[#0f5c4d]">
                       {persona.tagline}
                     </p>
-                    <p className="mt-1 line-clamp-2 text-[11px] text-stone-600">
+                    <p className="mt-1 text-[11px] leading-relaxed text-stone-600">
                       {persona.story}
                     </p>
                   </button>
@@ -1056,8 +1060,9 @@ export function CopilotWorkspace() {
                   {strings.likelyEligible}
                 </p>
                 <p className="mt-1 text-2xl font-extrabold text-emerald-950">
-                  {evaluation.likelyEligible.length} scheme
-                  {evaluation.likelyEligible.length === 1 ? "" : "s"}
+                  {`${evaluation.likelyEligible.length} ${
+                    evaluation.likelyEligible.length === 1 ? "scheme" : "schemes"
+                  }`}
                 </p>
                 <p className="mt-0.5 text-xs text-emerald-900">
                   Top single-scheme value:{" "}
@@ -1073,8 +1078,9 @@ export function CopilotWorkspace() {
                   {strings.needsInfo}
                 </p>
                 <p className="mt-1 text-2xl font-extrabold text-amber-950">
-                  {evaluation.needsInfo.length} scheme
-                  {evaluation.needsInfo.length === 1 ? "" : "s"}
+                  {`${evaluation.needsInfo.length} ${
+                    evaluation.needsInfo.length === 1 ? "scheme" : "schemes"
+                  }`}
                 </p>
                 <p className="mt-0.5 text-xs text-amber-900">
                   {evaluation.unlockableValueInr > 0

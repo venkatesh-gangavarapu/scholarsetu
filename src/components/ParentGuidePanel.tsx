@@ -49,9 +49,7 @@ export function ParentGuidePanel({
   const strings = UI_STRINGS[language];
   const langMeta = LANGUAGE_META[language];
 
-  const [audioLang, setAudioLang] = useState<"hi" | "en">(
-    language === "en" ? "en" : "hi"
-  );
+  const [audioLang, setAudioLang] = useState<"hi" | "en">("hi");
   const [audioState, setAudioState] = useState<{
     key: string;
     url: string;
@@ -230,8 +228,8 @@ export function ParentGuidePanel({
 
           <p className="mt-1.5 text-xs leading-relaxed text-stone-600">
             Many first-generation parents prefer listening rather than reading
-            English portal rules. Generate a clear 40-second studio voice note
-            via <strong>Amazon Polly (Kajal Neural · ap-south-1)</strong> and
+            English portal rules. Generate a short spoken voice note via{" "}
+            <strong>Amazon Polly (Kajal Neural · ap-south-1)</strong> and
             forward the MP3 on WhatsApp.
           </p>
 
