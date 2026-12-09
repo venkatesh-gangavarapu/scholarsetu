@@ -16,6 +16,6 @@ jobs:
         env:
           APP_URL: ${{ vars.SCHOLARSETU_APP_URL }}
         run: |
-          TARGET="${APP_URL:-https://preview-yam7--scholarsetu.amplify.app}"
+          TARGET="${APP_URL:-https://scholarsetu.amplify.app}"
           echo "Checking ${TARGET}/api/health"
           curl -fsS --max-time 20 "${TARGET}/api/health" | tee /dev/stderr

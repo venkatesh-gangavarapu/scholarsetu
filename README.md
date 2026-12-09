@@ -2,7 +2,8 @@
 
 > **Category:** `#social-good` | Built for the **AWS Amplify your Ideas Competition** using **AWS Amplify Gen 3** (`aws amplifygen3`) and the **Agent Toolkit for AWS (`aws-amplify` skill)**.
 >
-> **Live Preview App:** https://preview-yam7--scholarsetu.amplify.app
+> **Live Production App:** https://scholarsetu.amplify.app
+> **Public GitHub Repo (MIT):** https://github.com/venkatesh-gangavarapu/scholarsetu
 
 ScholarSetu is a mobile-first scholarship application co-pilot built specifically for **first-generation Indian students** (Class 11–12 and 1st-year undergraduates/diploma students) navigating India's **National Scholarship Portal (NSP)** and AICTE schemes.
 
@@ -68,7 +69,7 @@ aws agent-toolkit list-installed-skills
 
 ### 2. Clone & Install Dependencies
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/venkatesh-gangavarapu/scholarsetu.git
 cd scholarsetu
 npm install
 ```
