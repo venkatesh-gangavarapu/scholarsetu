@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ExternalLink,
   FileWarning,
+  RotateCcw,
   Shield,
   Sparkles,
   XCircle,
@@ -80,6 +81,24 @@ export function PreflightChecker({ onPreflightPass }: PreflightCheckerProps) {
     triggerPassTelemetryIfReady("PASS", "PASS");
   }
 
+  function clearInputs() {
+    setAadhaarName("");
+    setMarksheetName("");
+    setBankName("");
+    setIssueDate("");
+    setAuthority("tehsildar_revenue");
+    setCheckedTraps({});
+  }
+
+  const hasAnyInput = Boolean(
+    aadhaarName ||
+      marksheetName ||
+      bankName ||
+      issueDate ||
+      trapDoneCount > 0 ||
+      authority !== "tehsildar_revenue"
+  );
+
   function statusBadge(status: "PASS" | "WARN" | "FAIL" | "INCOMPLETE") {
     switch (status) {
       case "PASS":
@@ -142,7 +161,16 @@ export function PreflightChecker({ onPreflightPass }: PreflightCheckerProps) {
             className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-900 hover:bg-emerald-50"
           >
             <Sparkles className="h-3.5 w-3.5" />
-            Demo: Clean Docs
+            Demo: Valid Match
+          </button>
+          <button
+            type="button"
+            onClick={clearInputs}
+            disabled={!hasAnyInput}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-45"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            Clear Inputs
           </button>
         </div>
       </div>
