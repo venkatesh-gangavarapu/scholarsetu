@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" width="1160" height="660" role="img" aria-label="ScholarSetu AWS Amplify Gen 3 Production Architecture in ap-south-1">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F5C4D"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#17211F" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1160" height="660" rx="20" fill="#FAF8F3" stroke="#E5DFD2" stroke-width="2"/>
+
+  <!-- Header Strip -->
+  <rect x="0" y="0" width="1160" height="62" rx="20" fill="#0F5C4D"/>
+  <rect x="0" y="38" width="1160" height="24" fill="#0F5C4D"/>
+  <text x="32" y="38" fill="#FAF8F3" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="800">ScholarSetu — Production AWS Architecture (ap-south-1 · Mumbai)</text>
+  <rect x="865" y="17" width="265" height="28" rx="14" fill="#FBBF24" fill-opacity="0.2" stroke="#FBBF24" stroke-opacity="0.5"/>
+  <text x="997" y="36" text-anchor="middle" fill="#FDE68A" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700">AWS Amplify Gen 3 · Least-Privilege IAM</text>
+
+  <!-- Layer 1: Client Browser -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="92" width="320" height="176" rx="16" fill="#FFFFFF" stroke="#0F5C4D" stroke-width="2"/>
+    <rect x="32" y="92" width="320" height="34" rx="16" fill="#0F5C4D" fill-opacity="0.1"/>
+    <text x="48" y="114" fill="#0F5C4D" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="800">1. MOBILE-FIRST CLIENT (ZERO-PII)</text>
+    <text x="48" y="144" fill="#17211F" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">Student &amp; Parent Browser (6 Languages)</text>
+    <text x="48" y="166" fill="#475569" font-family="Segoe UI, sans-serif" font-size="12">• 4 One-Click Demo Personas + Auto-Clear UX</text>
+    <text x="48" y="186" fill="#475569" font-family="Segoe UI, sans-serif" font-size="12">• On-Device Name Match &amp; Cert Expiry Check</text>
+    <text x="48" y="206" fill="#475569" font-family="Segoe UI, sans-serif" font-size="12">• WhatsApp Card + Printable CSC Checklist</text>
+    <rect x="48" y="222" width="288" height="30" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="192" y="241" text-anchor="middle" fill="#065F46" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700">Aadhaar / Names NEVER leave the browser</text>
+  </g>
+
+  <!-- Layer 2: AWS Amplify Gen 3 Hosting & Next.js SSR -->
+  <g filter="url(#shadow)">
+    <rect x="412" y="92" width="340" height="252" rx="16" fill="#FFFFFF" stroke="#0F5C4D" stroke-width="2"/>
+    <rect x="412" y="92" width="340" height="34" rx="16" fill="#0F5C4D"/>
+    <text x="428" y="114" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="800">2. AWS AMPLIFY GEN 3 (NEXT.JS 16 SSR)</text>
+    <text x="428" y="146" fill="#17211F" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700">Public Crawl-Friendly SSR Pages (No Login Wall)</text>
+    <text x="428" y="166" fill="#475569" font-family="Segoe UI, sans-serif" font-size="12">• /  (Interactive 4-Step Scholarship Co-Pilot)</text>
+    <text x="428" y="185" fill="#475569" font-family="Segoe UI, sans-serif" font-size="12">• /schemes  (Live Postgres 17 Rule Ledger)</text>
+    <text x="428" y="204" fill="#475569" font-family="Segoe UI, sans-serif" font-size="12">• /impact   (Anonymous Funnel + Cache Telemetry)</text>
+
+    <line x1="428" y1="218" x2="736" y2="218" stroke="#E5DFD2" stroke-width="1"/>
+    <text x="428" y="238" fill="#17211F" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700">Deterministic Engine + Hardened API Routes</text>
+    <text x="428" y="258" fill="#475569" font-family="Segoe UI, sans-serif" font-size="12">• Tri-State Rule Engine (MET / NEEDS_INFO / NOT_MET)</text>
+    <text x="428" y="277" fill="#475569" font-family="Segoe UI, sans-serif" font-size="12">• POST /api/explain  (Rate-Limited + SigV4 Cache)</text>
+    <text x="428" y="296" fill="#475569" font-family="Segoe UI, sans-serif" font-size="12">• POST /api/voice    (Curated Slugs Only · 24h CDN)</text>
+    <text x="428" y="315" fill="#475569" font-family="Segoe UI, sans-serif" font-size="12">• GET  /api/health   (15s Cold-Start Wake + Retry)</text>
+    <text x="428" y="334" fill="#0F5C4D" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700">IAM Role: scholarsetu-production-amplify (Scoped)</text>
+  </g>
+
+  <!-- Layer 3: AWS AI & Voice Services -->
+  <g filter="url(#shadow)">
+    <rect x="812" y="92" width="316" height="116" rx="16" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+    <rect x="812" y="92" width="316" height="32" rx="16" fill="#FEF3C7"/>
+    <text x="828" y="113" fill="#92400E" font-family="Segoe UI, sans-serif" font-size="13" font-weight="800">AMAZON BEDROCK (ap-south-1)</text>
+    <text x="828" y="142" fill="#17211F" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700">apac.amazon.nova-micro-v1:0</text>
+    <text x="828" y="162" fill="#475569" font-family="Segoe UI, sans-serif" font-size="11.8">• Explains deterministic rule verdicts only</text>
+    <text x="828" y="180" fill="#475569" font-family="Segoe UI, sans-serif" font-size="11.8">• Strictly cites official NSP/AICTE clauses</text>
+    <text x="828" y="198" fill="#065F46" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700">• 7.8s MISS → 191ms HIT via Postgres Cache</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="812" y="228" width="316" height="116" rx="16" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+    <rect x="812" y="228" width="316" height="32" rx="16" fill="#FEF3C7"/>
+    <text x="828" y="249" fill="#92400E" font-family="Segoe UI, sans-serif" font-size="13" font-weight="800">AMAZON POLLY (ap-south-1)</text>
+    <text x="828" y="278" fill="#17211F" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700">Kajal Neural Bilingual (hi-IN &amp; en-IN)</text>
+    <text x="828" y="298" fill="#475569" font-family="Segoe UI, sans-serif" font-size="11.8">• Synthesizes downloadable WhatsApp MP3s</text>
+    <text x="828" y="316" fill="#475569" font-family="Segoe UI, sans-serif" font-size="11.8">• Zero arbitrary text (20 bounded clips max)</text>
+    <text x="828" y="334" fill="#065F46" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700">• Edge-cached 24h · Closed TTS attack surface</text>
+  </g>
+
+  <!-- Layer 4: Amplify Gen 3 Managed Backend (Postgres 17 + Better Auth + PostgREST RLS) -->
+  <g filter="url(#shadow)">
+    <rect x="412" y="400" width="716" height="168" rx="16" fill="#FFFFFF" stroke="#0F5C4D" stroke-width="2"/>
+    <rect x="412" y="400" width="716" height="34" rx="16" fill="#0F5C4D" fill-opacity="0.12"/>
+    <text x="428" y="422" fill="#0F5C4D" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="800">3. AMPLIFY GEN 3 MANAGED BACKEND — POSTGRESQL 17 + BETTER AUTH + POSTGREST RLS</text>
+
+    <!-- 4 Tables Grid -->
+    <rect x="428" y="448" width="162" height="104" rx="10" fill="#FAF8F3" stroke="#D8D0C0"/>
+    <text x="440" y="468" fill="#0F5C4D" font-family="Consolas, monospace" font-size="12" font-weight="700">public.schemes</text>
+    <text x="440" y="488" fill="#334155" font-family="Segoe UI, sans-serif" font-size="11.2">10 verified NSP &amp;</text>
+    <text x="440" y="504" fill="#334155" font-family="Segoe UI, sans-serif" font-size="11.2">AICTE schemes</text>
+    <text x="440" y="526" fill="#065F46" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700">RLS: Public SELECT</text>
+    <text x="440" y="542" fill="#64748B" font-family="Segoe UI, sans-serif" font-size="10.5">Seeded in Migration #1</text>
+
+    <rect x="602" y="448" width="168" height="104" rx="10" fill="#FAF8F3" stroke="#D8D0C0"/>
+    <text x="614" y="468" fill="#0F5C4D" font-family="Consolas, monospace" font-size="12" font-weight="700">student_plans</text>
+    <text x="614" y="488" fill="#334155" font-family="Segoe UI, sans-serif" font-size="11.2">Optional checklist sync</text>
+    <text x="614" y="504" fill="#334155" font-family="Segoe UI, sans-serif" font-size="11.2">via Better Auth JWT</text>
+    <text x="614" y="526" fill="#065F46" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700">RLS: auth.uid() = owner</text>
+    <text x="614" y="542" fill="#64748B" font-family="Segoe UI, sans-serif" font-size="10.5">2-User Isolation Proven</text>
+
+    <rect x="782" y="448" width="162" height="104" rx="10" fill="#FAF8F3" stroke="#D8D0C0"/>
+    <text x="794" y="468" fill="#0F5C4D" font-family="Consolas, monospace" font-size="12" font-weight="700">impact_events</text>
+    <text x="794" y="488" fill="#334155" font-family="Segoe UI, sans-serif" font-size="11.2">Anonymous readiness</text>
+    <text x="794" y="504" fill="#334155" font-family="Segoe UI, sans-serif" font-size="11.2">funnel metrics</text>
+    <text x="794" y="526" fill="#065F46" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700">INSERT-only + RPC</text>
+    <text x="794" y="542" fill="#64748B" font-family="Segoe UI, sans-serif" font-size="10.5">get_impact_summary()</text>
+
+    <rect x="956" y="448" width="156" height="104" rx="10" fill="#FFFBEB" stroke="#FCD34D"/>
+    <text x="968" y="468" fill="#92400E" font-family="Consolas, monospace" font-size="11.5" font-weight="700">explanation_cache</text>
+    <text x="968" y="488" fill="#334155" font-family="Segoe UI, sans-serif" font-size="11.2">SHA-256 rule hash</text>
+    <text x="968" y="504" fill="#334155" font-family="Segoe UI, sans-serif" font-size="11.2">Bedrock cache rows</text>
+    <text x="968" y="526" fill="#92400E" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700">SigV4 Server Writes</text>
+    <text x="968" y="542" fill="#64748B" font-family="Segoe UI, sans-serif" font-size="10.5">Migration #2 · Read-only</text>
+  </g>
+
+  <!-- Layer 5: DevOps Automation & Security Guardrails -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="316" width="320" height="252" rx="16" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+    <rect x="32" y="316" width="320" height="34" rx="16" fill="#F1F5F9"/>
+    <text x="48" y="338" fill="#1E293B" font-family="Segoe UI, sans-serif" font-size="13" font-weight="800">4. DEVOPS, CI/CD &amp; RELIABILITY</text>
+
+    <text x="48" y="372" fill="#17211F" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700">AWS Agent Toolkit (aws-amplify v3)</text>
+    <text x="48" y="390" fill="#475569" font-family="Segoe UI, sans-serif" font-size="11.8">• Schema migrations &amp; deploys in 28s–57s</text>
+
+    <text x="48" y="420" fill="#17211F" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700">GitHub Actions Keep-Warm Cron</text>
+    <text x="48" y="438" fill="#475569" font-family="Segoe UI, sans-serif" font-size="11.8">• Pings /api/health every 3 days</text>
+    <text x="48" y="456" fill="#475569" font-family="Segoe UI, sans-serif" font-size="11.8">• Prevents Basic plan 7-day auto-pause</text>
+
+    <text x="48" y="486" fill="#17211F" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700">Security &amp; Cost Posture</text>
+    <text x="48" y="504" fill="#475569" font-family="Segoe UI, sans-serif" font-size="11.8">• Managed AWS WAF + HTTPS enforced</text>
+    <text x="48" y="522" fill="#475569" font-family="Segoe UI, sans-serif" font-size="11.8">• Zero static DB keys or AWS secrets</text>
+    <text x="48" y="540" fill="#065F46" font-family="Segoe UI, sans-serif" font-size="11.8" font-weight="700">• Est. Cost: $0.00 – $0.05 / 1k sessions</text>
+  </g>
+
+  <!-- Arrows -->
+  <!-- Client -> Amplify Next.js -->
+  <line x1="352" y1="180" x2="408" y2="180" stroke="#0F5C4D" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="380" y="170" text-anchor="middle" fill="#0F5C4D" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700">HTTPS</text>
+
+  <!-- Client -> Better Auth / PostgREST (direct publishable key + JWT) -->
+  <path d="M 352 248 L 382 248 L 382 478 L 408 478" fill="none" stroke="#0F5C4D" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+  <text x="374" y="388" text-anchor="end" fill="#0F5C4D" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700">JWT</text>
+
+  <!-- Amplify -> Bedrock -->
+  <line x1="752" y1="150" x2="808" y2="150" stroke="#B45309" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+  <text x="780" y="140" text-anchor="middle" fill="#B45309" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700">IAM</text>
+
+  <!-- Amplify -> Polly -->
+  <line x1="752" y1="286" x2="808" y2="286" stroke="#B45309" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+  <text x="780" y="276" text-anchor="middle" fill="#B45309" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700">IAM</text>
+
+  <!-- Amplify -> Postgres 17 Backend (SigV4 + PostgREST) -->
+  <line x1="582" y1="344" x2="582" y2="396" stroke="#0F5C4D" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="594" y="376" fill="#0F5C4D" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700">AWS SigV4 (Passwordless) + PostgREST</text>
+
+  <!-- Keep-warm arrow -> Amplify /api/health -->
+  <path d="M 352 426 L 368 426 L 368 312 L 408 312" fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <!-- Footer Strip -->
+  <text x="32" y="618" fill="#475569" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Live Production: https://scholarsetu.amplify.app  ·  Source (MIT): github.com/venkatesh-gangavarapu/scholarsetu</text>
+  <text x="1128" y="618" text-anchor="end" fill="#0F5C4D" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">Architected &amp; Deployed by Venkatesh Gangavarapu</text>
+</svg>
