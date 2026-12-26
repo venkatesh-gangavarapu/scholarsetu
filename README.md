@@ -5,6 +5,7 @@
 <br/>
 
 [![Live Production App](https://img.shields.io/badge/Live_Production_App-scholarsetu.amplify.app-0F5C4D?style=for-the-badge&logo=amazonaws&logoColor=white)](https://scholarsetu.amplify.app)
+[![Watch Demo Video](https://img.shields.io/badge/Demo_Video_(2:48)-Vimeo-1AB7EA?style=for-the-badge&logo=vimeo&logoColor=white)](https://vimeo.com/1258037055)
 [![Verified Rule Ledger](https://img.shields.io/badge/Rule_Ledger-10_NSP_Schemes-D97706?style=for-the-badge&logo=readthedocs&logoColor=white)](https://scholarsetu.amplify.app/schemes)
 [![Live Impact Dashboard](https://img.shields.io/badge/Live_Impact-Postgres_17_RPC-047857?style=for-the-badge&logo=postgresql&logoColor=white)](https://scholarsetu.amplify.app/impact)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1E293B?style=for-the-badge)](./LICENSE)
